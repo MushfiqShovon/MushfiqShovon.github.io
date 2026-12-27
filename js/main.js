@@ -82,6 +82,7 @@
     talk: { icon: "🎤", label: "Talk" },
     demo: { icon: "🚀", label: "Demo" },
     paper: { icon: "📄", label: "Paper" },
+    poster: { icon: "📌", label: "Poster" },
     milestone: { icon: "🎓", label: "Milestone" }
   };
 
@@ -124,6 +125,7 @@
           b.setAttribute("aria-label", "View photo: " + img.alt);
           const im = el("img");
           im.src = img.src; im.alt = img.alt; im.loading = "lazy"; im.decoding = "async";
+          if (img.focus) im.style.objectPosition = img.focus; // which part the 4:3 thumbnail keeps
           b.appendChild(im);
           b.addEventListener("click", () => openLightbox(n.images, i));
           gallery.appendChild(b);

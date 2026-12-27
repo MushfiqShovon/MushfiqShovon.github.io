@@ -41,13 +41,31 @@ const PORTFOLIO = {
      Newest first. The first `newsVisible` items show; the rest sit behind a
      "Show all" button.
        date   : display text (e.g. "Nov 2026")
-       type   : award | talk | demo | paper | milestone  (sets the badge)
+       type   : award | talk | demo | paper | poster | milestone  (sets the badge)
        title  : headline
        text   : one or two sentences (HTML allowed)
-       images : optional [{ src, alt }] — click opens a full-size viewer
+       images : optional [{ src, alt, focus? }], click opens a full-size viewer.
+                focus sets which part the 4:3 thumbnail keeps, e.g. "center 15%"
+                for a tall photo whose subject is near the top.
        links  : optional [{ label, url }]                                   */
   newsVisible: 5,
   news: [
+    {
+      date: "Dec 2026",
+      type: "poster",
+      title: "Presented DCM-SAM at NeurIPS 2026 in Sydney",
+      text: "I presented our poster <em>DCM-SAM: Defect-Conditioned Mixture of LoRA Experts for NPU-Deployed AM Defect Segmentation</em> at the NeurIPS 2026 Workshop on On-Device Intelligence (ODI). It shows how we run the Segment Anything Model at full 1024 × 1024 resolution entirely on a Qualcomm Hexagon NPU, with no cloud or GPU server. I attended with my advisor, Dr. Srinjoy Das.",
+      images: [
+        { src: "assets/img/news/neurips-sydney.jpg", alt: "At NeurIPS 2026 in Sydney", focus: "35% center" },
+        { src: "assets/img/news/neurips-poster.jpg", alt: "With our DCM-SAM poster at the NeurIPS 2026 Workshop on On-Device Intelligence", focus: "center 14%" },
+        { src: "assets/img/news/neurips-advisor.jpg", alt: "With my advisor, Dr. Srinjoy Das, at NeurIPS 2026" }
+      ],
+      links: [
+        { label: "OpenReview", url: "https://openreview.net/forum?id=Ehh5nUkKCM" },
+        { label: "arXiv", url: "https://arxiv.org/abs/2609.38811" },
+        { label: "Project page", url: "https://mushfiqshovon.github.io/DCM-SAM/" }
+      ]
+    },
     {
       date: "Nov 2026",
       type: "demo",
@@ -79,8 +97,8 @@ const PORTFOLIO = {
       title: "Overall Runner-up in the Student Poster Competition at the Mountain State Cyber Summit 2026",
       text: "Our poster <em>Cloud-Free Edge AI for Defect Inspection in Metal Additive Manufacturing</em> (with Md Mahedi Hasan) was named Second Overall Poster at the WVU Mountain State Cyber Summit + Tech Yeah 2026, my first poster presentation as a Ph.D. student. My wife, Tasmiah Haque, took Track Winner in her track.",
       images: [
-        { src: "assets/img/news/cyber-summit-award.jpg", alt: "Holding the Second Overall Poster certificate with my wife, Tasmiah Haque, Track Winner, at the WVU Mountain State Cyber Summit" },
-        { src: "assets/img/news/cyber-summit-poster.jpg", alt: "Standing beside poster AM-02 at the Mountain State Cyber Summit 2026" }
+        { src: "assets/img/news/cyber-summit-award.jpg", alt: "Holding the Second Overall Poster certificate with my wife, Tasmiah Haque, Track Winner, at the WVU Mountain State Cyber Summit", focus: "center 20%" },
+        { src: "assets/img/news/cyber-summit-poster.jpg", alt: "Standing beside poster AM-02 at the Mountain State Cyber Summit 2026", focus: "center 12%" }
       ]
     },
     {
@@ -546,6 +564,12 @@ const PORTFOLIO = {
   /* --------------------------------------------------------------- speaking */
   speaking: [
     {
+      role: "Poster Presenter",
+      title: "DCM-SAM: Defect-Conditioned Mixture of LoRA Experts for NPU-Deployed AM Defect Segmentation",
+      org: "NeurIPS 2026 Workshop on On-Device Intelligence (ODI), Sydney",
+      date: "Dec 12, 2026"
+    },
+    {
       role: "Live Demo",
       title: "Real-Time Ball Bearing Defect Segmentation on Qualcomm Dragonwing IQ-9075",
       org: "Qualcomm booth, electronica 2026, Munich",
@@ -589,6 +613,11 @@ const PORTFOLIO = {
       role: "Session Chair, SA16: AI-Enabled Process Improvement in Service Operations",
       org: "2026 INFORMS Annual Meeting, San Francisco",
       date: "Nov 1, 2026"
+    },
+    {
+      role: "Reviewer",
+      org: "NeurIPS 2026 Workshop on On-Device Intelligence (ODI)",
+      date: "Sep 2026"
     },
     {
       role: "Co-Chair / Vice President",
